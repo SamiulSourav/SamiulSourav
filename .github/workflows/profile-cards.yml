@@ -3,8 +3,11 @@ name: Update profile cards
 
 on:
   schedule:
-    - cron: "0 3 * * *" # once a day
+    - cron: "0 */6 * * *" # every 6 hours
   workflow_dispatch: # lets you run it manually from the Actions tab
+  push:
+    branches: [main, master]
+    paths: [".github/workflows/profile-cards.yml"] # re-run whenever you edit this file
 
 permissions:
   contents: write
@@ -17,21 +20,23 @@ jobs:
 
       # Commits, PRs, issues, stars
       - name: Stats card
-        uses: readme-tools/github-readme-stats-action@v1
+        uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           options: 'username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&hide_rank=true&hide_border=true&disable_animations=true&bg_color=00000000&title_color=2f81f7&icon_color=2f81f7&text_color=7d8590'
           path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
 
       # Most-used languages
       - name: Top languages card
-        uses: readme-tools/github-readme-stats-action@v1
+        uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
           options: 'username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&disable_animations=true&bg_color=00000000&title_color=2f81f7&text_color=7d8590'
           path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
 
       # Total contributions + current/longest streak
       - name: Streak card
@@ -39,6 +44,7 @@ jobs:
         with:
           options: 'user=${{ github.repository_owner }}&hide_border=true&disable_animations=true&background=00000000&ring=2f81f7&fire=2f81f7&currStreakNum=2f81f7&sideNums=7d8590&currStreakLabel=7d8590&sideLabels=7d8590&dates=7d8590&stroke=7d8590'
           path: profile/streak.svg
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Commit updated cards
         run: |
