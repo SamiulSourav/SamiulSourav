@@ -9,7 +9,8 @@ I build the web console that operations teams use to manage Kubernetes clusters,
 - **Platform-UI**: server-side-rendered user management in Nuxt (accounts, access, organisations)
 - Components for the AppsCode Design System
 
-**Side project**: [HackerNews client](https://hacker-news-xi-five.vercel.app/) in Vue with tiered tech news, paginated stories and comment threads
+**Side projects**: [HackerNews client](https://hacker-news-xi-five.vercel.app/) in Vue with tiered tech news, paginated stories and comment threads.
+[Movie Logs](https://movie-logs.samiul-ss9.workers.dev/) Full-stack movie tracker with ratings, notes and AI next-movie suggestions via the Claude API. Vue 3 + Vite frontend, Hono + TypeScript REST API with auth, TMDB and SQLite / Cloudflare D1 on Cloudflare Workers.
 
 **Stack**: Vue · Nuxt · TypeScript · JavaScript · React · Next.js · Node.js · Docker
 
